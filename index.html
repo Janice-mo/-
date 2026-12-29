@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5edf0">
+    <meta name="description" content="一份藏在星光里的生日惊喜">
+    <title>给你的一封星光生日信</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%E2%9C%A7%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="sky" aria-hidden="true">
+      <div class="sky__glow sky__glow--one"></div>
+      <div class="sky__glow sky__glow--two"></div>
+      <div class="sky__stars" id="starfield"></div>
+      <div class="sky__grain"></div>
+    </div>
+    <div class="screen-flash" id="screenFlash" aria-hidden="true"></div>
+
+    <main>
+      <section class="view view--active calendar-view" id="calendarView" aria-label="Happy Birthday 生日月历">
+        <div class="calendar-poster-frame">
+          <div class="calendar-card">
+            <img class="calendar-poster" src="assets/birthday-calendar.jpg" alt="粉色爱心生日月历，1 月 3 日是生日">
+            <div class="calendar-grid calendar-grid--days" id="calendarDays" aria-label="生日月历日期"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view greeting-view" id="greetingView" aria-labelledby="greetingTitle" hidden>
+        <div class="greeting-content">
+          <span class="greeting-content__eyebrow">A DAY MADE OF LOVE</span>
+          <h2 id="greetingTitle">给<span data-name>张玮佳佳佳佳佳佳</span>，<br>生日快乐</h2>
+          <p class="greeting__small">wishing for you</p>
+          <button class="star-balloon-button" id="showCake" type="button" aria-label="进入蛋糕惊喜">
+            <svg viewBox="0 0 120 144" aria-hidden="true">
+              <defs>
+                <linearGradient id="balloonPink" x1="0" x2="1" y1="0" y2="1">
+                  <stop stop-color="#ffe4f2"/>
+                  <stop offset=".38" stop-color="#f6a8cc"/>
+                  <stop offset=".72" stop-color="#e778ae"/>
+                  <stop offset="1" stop-color="#c866a0"/>
+                </linearGradient>
+                <linearGradient id="balloonShine" x1="0" x2="1">
+                  <stop stop-color="#fff" stop-opacity=".85"/>
+                  <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path class="balloon-string" d="M60 91 C49 106 71 112 57 125 C51 131 57 136 62 140" fill="none" stroke="#b984a1" stroke-width="1.8"/>
+              <path d="M60 8 C67 8 71 28 77 32 C83 36 102 33 104 40 C106 47 89 56 87 62 C85 68 93 86 87 91 C81 96 67 82 60 82 C53 82 39 96 33 91 C27 86 35 68 33 62 C31 56 14 47 16 40 C18 33 37 36 43 32 C49 28 53 8 60 8Z" fill="url(#balloonPink)" stroke="#d87dab" stroke-width="2"/>
+              <path d="M60 16 C54 29 49 37 44 41 M36 47 C34 51 35 54 36 57" fill="none" stroke="url(#balloonShine)" stroke-width="5" stroke-linecap="round"/>
+              <path d="M60 94l-6 7 12 0Z" fill="#d978a5"/>
+              <path d="M70 45 C76 47 79 51 81 56" fill="none" stroke="#fff5fa" stroke-opacity=".82" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="41" cy="44" r="2.5" fill="#fff" fill-opacity=".85"/>
+            </svg>
+            <span class="star-balloon-button__label">OPEN</span>
+          </button>
+          <span class="greeting-ornament greeting-ornament--top-left" aria-hidden="true">✧</span>
+          <span class="greeting-ornament greeting-ornament--top-right" aria-hidden="true">✧</span>
+          <span class="greeting-ornament greeting-ornament--bottom-left" aria-hidden="true">✧</span>
+          <span class="greeting-ornament greeting-ornament--bottom-right" aria-hidden="true">✧</span>
+        </div>
+      </section>
+
+      <section class="view cake-view" id="cakeView" aria-labelledby="cakeTitle" hidden>
+        <div class="cake-heading">
+          <p class="eyebrow">A WISH FOR YOUR NEW CHAPTER</p>
+          <h2 id="cakeTitle">为 <span data-name>亲爱的你</span> 点亮愿望</h2>
+          <p id="cakeInstructions">闭上眼睛，许一个愿望，再吹灭蜡烛。</p>
+        </div>
+        <div class="cake-scene cake-scene--revealing">
+          <div class="cake-halo" aria-hidden="true"></div>
+          <div class="candle-row" id="candleRow" aria-label="生日数字蜡烛"></div>
+          <button class="cake-button" id="cakeButton" type="button" aria-label="蛋糕，点击吹灭蜡烛">
+            <svg class="cake-art" viewBox="0 0 420 390" role="img" aria-label="浅蓝奶油三层生日蛋糕，点缀粉色糖珠和巧克力蝴蝶结">
+              <defs>
+                <linearGradient id="blueIcing" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0" stop-color="#c5d5f0"/>
+                  <stop offset=".55" stop-color="#afc7e9"/>
+                  <stop offset="1" stop-color="#9eb9dc"/>
+                </linearGradient>
+                <linearGradient id="chocolate" x1="0" x2="0" y1="0" y2="1">
+                  <stop stop-color="#a87583"/>
+                  <stop offset="1" stop-color="#806b85"/>
+                </linearGradient>
+                <filter id="cakeShadow" x="-25%" y="-25%" width="150%" height="160%">
+                  <feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#7e6a71" flood-opacity=".17"/>
+                </filter>
+              </defs>
+              <g class="cake-tier cake-tier--bottom" filter="url(#cakeShadow)">
+                <path d="M66 242 Q72 226 91 228 H329 Q348 226 354 245 V326 Q352 346 334 350 H86 Q67 346 66 327Z" fill="url(#blueIcing)" stroke="#91acd2" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M67 251 Q80 240 93 251 T119 251 T145 251 T171 251 T197 251 T223 251 T249 251 T275 251 T301 251 T327 251 T352 251" fill="none" stroke="#f08eae" stroke-width="9" stroke-linecap="round"/>
+                <path d="M80 329 Q94 341 108 329 T136 329 T164 329 T192 329 T220 329 T248 329 T276 329 T304 329 T332 329" fill="none" stroke="#a87583" stroke-width="20" stroke-linecap="round"/>
+                <path d="M92 283 Q110 296 128 283 T164 283 T200 283 T236 283 T272 283 T308 283" fill="none" stroke="#f1a0b7" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+              </g>
+              <g class="cake-tier cake-tier--middle" filter="url(#cakeShadow)">
+                <path d="M95 147 Q99 132 115 133 H305 Q321 133 325 149 V239 Q322 259 305 262 H115 Q98 258 95 240Z" fill="url(#blueIcing)" stroke="#91acd2" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M96 158 Q108 146 120 158 T144 158 T168 158 T192 158 T216 158 T240 158 T264 158 T288 158 T324 158" fill="none" stroke="#f08eae" stroke-width="8" stroke-linecap="round"/>
+                <path d="M106 240 Q120 252 134 240 T162 240 T190 240 T218 240 T246 240 T274 240 T302 240 T320 240" fill="none" stroke="#a87583" stroke-width="17" stroke-linecap="round"/>
+                <path d="M116 185 Q135 198 154 185 T192 185 T230 185 T268 185 T306 185" fill="none" stroke="#f2a4ba" stroke-width="3" stroke-linecap="round"/>
+                <g class="cake-bow cake-bow--left" fill="none" stroke="#ed8eab" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M133 194 Q109 175 108 192 Q116 203 133 194 L116 216 Q105 216 110 203"/>
+                  <path d="M134 194 Q153 178 158 190 Q156 201 134 194 L153 213 Q161 214 159 203"/>
+                </g>
+                <g class="cake-bow cake-bow--right" fill="none" stroke="#ed8eab" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M287 194 Q263 175 262 192 Q270 203 287 194 L270 216 Q259 216 264 203"/>
+                  <path d="M288 194 Q307 178 312 190 Q310 201 288 194 L307 213 Q315 214 313 203"/>
+                </g>
+                <path d="M116 208 Q112 226 116 242 M154 207 Q150 225 154 240 M266 207 Q270 225 266 240 M304 208 Q308 226 304 242" fill="none" stroke="#ed8eab" stroke-width="3" stroke-linecap="round"/>
+              </g>
+              <g class="cake-tier cake-tier--top" filter="url(#cakeShadow)">
+                <path d="M131 93 Q136 82 149 83 H271 Q284 82 289 94 V151 Q285 165 271 167 H149 Q135 165 131 151Z" fill="url(#blueIcing)" stroke="#91acd2" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M132 101 Q144 91 156 101 T180 101 T204 101 T228 101 T252 101 T276 101 T288 101" fill="none" stroke="#f08eae" stroke-width="8" stroke-linecap="round"/>
+                <path d="M140 151 Q152 162 164 151 T188 151 T212 151 T236 151 T260 151 T280 151" fill="none" stroke="#a87583" stroke-width="16" stroke-linecap="round"/>
+                <path d="M154 120 Q166 127 178 120 T202 120 T226 120 T250 120 T270 120" fill="none" stroke="#f4a8bd" stroke-width="3" stroke-linecap="round"/>
+                <ellipse cx="210" cy="99" rx="72" ry="15" fill="#b9cceb" stroke="#9d8090" stroke-width="8"/>
+                <ellipse cx="210" cy="99" rx="54" ry="10" fill="#f3c1cd"/>
+                <path d="M159 99 Q170 89 181 99 T203 99 T225 99 T247 99 T268 99" fill="none" stroke="#a87583" stroke-width="9" stroke-linecap="round"/>
+                <path d="M162 85 Q172 73 182 85 T202 85 T222 85 T242 85 T261 85" fill="none" stroke="#f08eae" stroke-width="7" stroke-linecap="round"/>
+              </g>
+              <g class="cake-sprinkles" fill="#fff5df">
+                <circle cx="107" cy="211" r="2"/><circle cx="309" cy="211" r="2"/>
+                <circle cx="151" cy="125" r="2"/><circle cx="268" cy="129" r="2"/>
+                <path d="M83 277l5-4m245 7 5-4m-202 57 5-4m131 4 5-4"/>
+              </g>
+              <g class="cake-candle-rays" stroke="#805c49" stroke-width="2" stroke-linecap="round">
+                <path d="M210 20v14M187 26l5 12M232 26l-5 12M173 39l9 10M247 39l-9 10"/>
+              </g>
+              <g class="cake-star" fill="#91b5dc">
+                <path d="M75 69q11-2 14-14 3 12 14 14-11 3-14 15-3-12-14-15"/>
+                <path d="M317 83q7-2 9-10 2 8 9 10-7 2-9 10-2-8-9-10"/>
+              </g>
+            </svg>
+          </button>
+        </div>
+        <button class="primary-button" id="blowButton" type="button">吹灭蜡烛 <span aria-hidden="true">✧</span></button>
+        <p class="cake-footnote" id="cakeFootnote">点击按钮，或轻轻点一下蛋糕</p>
+
+        <div class="slices-panel" id="slicesPanel" hidden>
+          <p class="eyebrow">FIVE LITTLE PIECES OF US</p>
+          <h3>把甜蜜，慢慢分享</h3>
+          <p class="slices-panel__hint">每一块都藏着一份心意，等你亲自打开。</p>
+          <div class="slice-grid" id="sliceGrid"></div>
+        </div>
+      </section>
+    </main>
+
+    <div class="music-control" id="musicControl">
+      <button class="music-button" id="musicButton" type="button" aria-label="播放 Celebrate" aria-pressed="false">
+        <span class="music-button__icon" aria-hidden="true">♪</span>
+        <span class="music-button__text">Celebrate · 播放</span>
+      </button>
+      <audio id="bgm" loop preload="none">
+        <source src="assets/celebrate.m4a" type="audio/mp4">
+      </audio>
+    </div>
+
+    <button class="replay-button" id="replayButton" type="button" aria-label="重新播放生日惊喜" hidden>↺ <span>重新播放</span></button>
+
+    <div class="modal" id="photoModal" role="dialog" aria-modal="true" aria-labelledby="photoTitle" hidden>
+      <div class="modal__backdrop" data-close-modal></div>
+      <div class="photo-card">
+        <button class="modal__close" type="button" data-close-modal aria-label="关闭照片">×</button>
+        <button class="photo-nav photo-nav--prev" id="previousPhoto" type="button" aria-label="上一张照片">‹</button>
+        <div class="photo-frame">
+          <div class="photo-placeholder" id="photoPlaceholder">这张照片正在星际旅行，稍后再来看看吧 ✧</div>
+          <img id="photoImage" alt="" hidden>
+        </div>
+        <div class="photo-caption">
+          <p class="eyebrow" id="photoCount">MEMORY 01</p>
+          <h2 id="photoTitle"></h2>
+          <p id="photoDesc"></p>
+        </div>
+        <button class="photo-nav photo-nav--next" id="nextPhoto" type="button" aria-label="下一张照片">›</button>
+      </div>
+    </div>
+
+    <div class="modal letter-modal" id="letterModal" role="dialog" aria-modal="true" aria-labelledby="letterTitle" hidden>
+      <div class="modal__backdrop" data-close-modal></div>
+      <article class="letter-paper">
+        <button class="modal__close" type="button" data-close-modal aria-label="关闭信件">×</button>
+        <div class="letter-paper__ornament" aria-hidden="true">✧</div>
+        <p class="eyebrow">A LETTER, SEALED WITH LOVE</p>
+        <h2 id="letterTitle"></h2>
+        <div class="letter-rule" aria-hidden="true"><span>✦</span></div>
+        <p class="letter-content" id="letterContent"></p>
+        <div class="letter-signoff">
+          <p id="letterSignature"></p>
+          <time id="letterDate"></time>
+        </div>
+        <span class="letter-seal" aria-hidden="true">♥</span>
+      </article>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="click-particles" id="clickParticles" aria-hidden="true"></div>
+    <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+  </body>
+</html>
