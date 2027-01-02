@@ -32,6 +32,7 @@ const config = {
   }
 };
 
+const photoAssetVersion = "20270102-photos";
 const calendarYear = new Date().getFullYear();
 const views = {
   calendar: document.querySelector("#calendarView"),
@@ -211,7 +212,13 @@ function openPhoto(index) {
     photoImage.hidden = true;
     photoPlaceholder.hidden = false;
   };
-  photoImage.src = photo.src;
+  const imageUrl = new URL(photo.src, document.baseURI);
+  imageUrl.searchParams.set("v", photoAssetVersion);
+  photoImage.src = imageUrl.href;
+  if (photoImage.complete && photoImage.naturalWidth > 0) {
+    photoImage.hidden = false;
+    photoPlaceholder.hidden = true;
+  }
   photoModal.hidden = false;
   document.querySelector("#previousPhoto").disabled = config.photos.length < 2;
   document.querySelector("#nextPhoto").disabled = config.photos.length < 2;
